@@ -72,6 +72,11 @@
   .hero h1{font-size:clamp(2.7rem,6.4vw,5.2rem);margin-bottom:26px}
   .mark{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;animation:mark 1s .5s cubic-bezier(.6,0,.2,1) forwards;padding:0 .04em}
   .mark.r{background-image:linear-gradient(transparent 62%,var(--apricot) 62%,var(--apricot) 92%,transparent 92%);animation-delay:1.1s}
+  .mark.c{background-image:linear-gradient(transparent 62%,rgba(217,74,56,.28) 62%,rgba(217,74,56,.28) 92%,transparent 92%);animation-delay:1.7s}
+  .rv .mark{animation:none;background-size:0% 100%}
+  .rv.in .mark{animation:mark 1s .5s cubic-bezier(.6,0,.2,1) forwards}
+  .rv.in .mark.r{animation-delay:.9s}
+  .rv.in .mark.c{animation-delay:1.3s}
   @keyframes mark{to{background-size:100% 100%}}
   .hero p.lead{font-size:1.25rem;color:var(--muted);max-width:560px;margin-bottom:32px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -269,7 +274,7 @@
   .rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
     .blob{animation:none}
-    .mark{animation:none;background-size:100% 100%}
+    .mark,.rv .mark,.rv.in .mark{animation:none;background-size:100% 100%}
     .rv{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
     .case-card,.btn,.arrow{transition:none}
@@ -306,15 +311,11 @@
       <p class="eyebrow">Marketing Program Manager · Esports &amp; Gaming</p>
       <h1>I build the <span class="mark">systems</span> behind <span class="mark r">esports marketing</span>.</h1>
       <p class="lead">I connect strategy to execution, setting the planning frameworks that align leadership, partnerships, and creative production around what matters most. Years of hands-on project management mean the plan holds up when the work begins.</p>
-      <div class="cta">
-        <a class="btn solid" href="#case-studies">Read case studies →</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/veronicaycheng/" rel="noopener">LinkedIn</a>
-      </div>
     </div>
     <aside class="now" aria-label="Current role">
       <img class="photo" src="headshot.jpg" alt="Portrait of Veronica Cheng" width="896" height="900">
       <h3>Veronica Cheng</h3>
-      <p class="sub">Marketing Program Manager (Team Lead)<br>Cloud9 · Santa Monica, CA</p>
+      <p class="sub">Marketing Program Manager<br>Cloud9 · Santa Monica, CA</p>
       <p class="about-me">I lead three direct reports across project management, experiential, and Club9 loyalty marketing. I joined Cloud9 as a social media intern in 2021, so I've done the hands-on work and now shape the strategy behind it.</p>
     </aside>
   </div>
@@ -324,7 +325,7 @@
   <div class="wrap about-grid">
     <div class="rv">
       <p class="eyebrow">About</p>
-      <h2 class="sec">From social media intern to team lead.</h2>
+      <h2 class="sec">From social media intern to <span class="mark">team lead</span>.</h2>
       <p>I joined Cloud9 in 2021 as a social media intern and grew into project management, then program management. Along the way I learned that the work people notice, like a campaign or an announcement, depends on the planning nobody sees.</p>
       <p>That's the part I enjoy. I design <strong>the processes, tools, and cadences</strong> that let creative, partnerships, and talent management teams do their best work without scrambling, and I train others to run them. I'm also hands-on in <a href="#projects">digital marketing</a>, and I've planned and hosted Cloud9's <a href="#events">live fan events</a>.</p>
       <ul class="timeline">
@@ -334,8 +335,8 @@
         <li><b>Marketing Associate</b><span>Oct 2021 – Apr 2023</span></li>
         <li><b>Social Media Intern</b><span>Jun 2021 – Oct 2021</span></li>
         <li class="pre-label">Before Cloud9</li>
-        <li class="pre"><b>Social Media Marketing</b><span> · NAWRB · Jul 2020 – Jul 2021</span></li>
-        <li class="pre"><b>Administrative Staff</b><span> · ACI Institute · May 2018 – Aug 2019</span></li>
+        <li class="pre"><b>Social Media Marketing</b><span> · NAWRB</span></li>
+        <li class="pre"><b>Administrative Staff</b><span> · ACI Institute</span></li>
       </ul>
     </div>
     <div class="facts rv">
@@ -370,7 +371,7 @@
 <section id="work">
   <div class="wrap">
     <p class="eyebrow">Work</p>
-    <h2 class="sec rv">Systems I've built, events I've hosted, and campaigns I've run.</h2>
+    <h2 class="sec rv"><span class="mark">Systems</span> I've built, <span class="mark r">events</span> I've hosted, and <span class="mark c">campaigns</span> I've run.</h2>
     <p class="sec-intro rv">The planning behind the scenes, the moments fans get to see, and the campaigns that bring it all together.</p>
     <a class="ev-teaser cs-teaser rv" href="#case-studies">
       <div class="ev-teaser-text">
