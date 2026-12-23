@@ -70,14 +70,10 @@
   .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
   .hero h1{font-size:clamp(2.7rem,6.4vw,5.2rem);margin-bottom:26px}
-  .mark{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;animation:mark 1s .5s cubic-bezier(.6,0,.2,1) forwards;padding:0 .04em}
-  .mark.r{background-image:linear-gradient(transparent 62%,var(--apricot) 62%,var(--apricot) 92%,transparent 92%);animation-delay:1.1s}
-  .mark.c{background-image:linear-gradient(transparent 62%,rgba(217,74,56,.28) 62%,rgba(217,74,56,.28) 92%,transparent 92%);animation-delay:1.7s}
-  .rv .mark{animation:none;background-size:0% 100%}
-  .rv.in .mark{animation:mark 1s .5s cubic-bezier(.6,0,.2,1) forwards}
-  .rv.in .mark.r{animation-delay:.9s}
-  .rv.in .mark.c{animation-delay:1.3s}
-  @keyframes mark{to{background-size:100% 100%}}
+  .mark{--hc:var(--yellow);--p:0;background-image:linear-gradient(var(--hc),var(--hc));background-repeat:no-repeat;background-position:0 90%;background-size:100% calc(28% + var(--p)*58%);transition:background-size .22s cubic-bezier(.3,1.4,.5,1);padding:0 .04em;border-radius:.12em}
+  .mark.r{--hc:var(--apricot)}
+  .mark.c{--hc:rgba(217,74,56,.3)}
+  .mark.o{--hc:rgba(240,138,60,.42)}
   .hero p.lead{font-size:1.25rem;color:var(--muted);max-width:560px;margin-bottom:32px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;text-decoration:none;font-size:.98rem;border:2px solid var(--ink);transition:transform .15s, background .2s, color .2s;cursor:pointer;font-family:inherit;background:transparent;color:var(--ink)}
@@ -274,7 +270,7 @@
   .rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
     .blob{animation:none}
-    .mark,.rv .mark,.rv.in .mark{animation:none;background-size:100% 100%}
+    .mark{transition:none}
     .rv{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
     .case-card,.btn,.arrow{transition:none}
@@ -325,7 +321,7 @@
   <div class="wrap about-grid">
     <div class="rv">
       <p class="eyebrow">About</p>
-      <h2 class="sec">From social media intern to <span class="mark">team lead</span>.</h2>
+      <h2 class="sec">From social media <span class="mark o">intern</span> to <span class="mark">team lead</span>.</h2>
       <p>I joined Cloud9 in 2021 as a social media intern and grew into project management, then program management. Along the way I learned that the work people notice, like a campaign or an announcement, depends on the planning nobody sees.</p>
       <p>That's the part I enjoy. I design <strong>the processes, tools, and cadences</strong> that let creative, partnerships, and talent management teams do their best work without scrambling, and I train others to run them. I'm also hands-on in <a href="#projects">digital marketing</a>, and I've planned and hosted Cloud9's <a href="#events">live fan events</a>.</p>
       <ul class="timeline">
@@ -947,6 +943,34 @@
     }, {threshold:.12});
     rv.forEach(function(el){ io.observe(el); });
   } else { rv.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---- highlights react to the cursor ---- */
+  var marks = document.querySelectorAll('.mark');
+  if (marks.length && !reduce && window.matchMedia && matchMedia('(hover:hover)').matches){
+    var mx = -999, my = -999, mq = false;
+    var groups = [];
+    marks.forEach(function(m){
+      var h = m.closest('h1,h2') || m, g = groups.filter(function(x){ return x.h === h; })[0];
+      if (!g){ g = {h:h, list:[]}; groups.push(g); }
+      g.list.push(m);
+    });
+    var rng = document.createRange();
+    function paintMarks(){
+      mq = false;
+      groups.forEach(function(g){
+        rng.selectNodeContents(g.h);
+        var r = rng.getBoundingClientRect();
+        var dx = Math.max(r.left - mx, 0, mx - r.right), dy = Math.max(r.top - my, 0, my - r.bottom);
+        var d = Math.sqrt(dx*dx + dy*dy);
+        var p = Math.max(0, Math.min(1, (150 - d)/100));
+        var v = (p*p*(3-2*p)).toFixed(3);
+        g.list.forEach(function(m){ m.style.setProperty('--p', v); });
+      });
+    }
+    window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; if(!mq){ mq = true; requestAnimationFrame(paintMarks); } }, {passive:true});
+    document.addEventListener('mouseleave', function(){ mx = my = -999; paintMarks(); });
+    window.addEventListener('scroll', function(){ if(!mq){ mq = true; requestAnimationFrame(paintMarks); } }, {passive:true});
+  }
 
   /* ---- count-up numbers ---- */
   var counters = document.querySelectorAll('[data-count]');
