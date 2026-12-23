@@ -51,7 +51,8 @@
   body>nav ul a.pill{background:var(--ink);color:var(--cream)}
   body>nav ul a.pill:hover{background:var(--red)}
   body>nav li.has-menu{position:relative}
-  body>nav .caret{font-size:.75em;opacity:.7;margin-left:2px}
+  body>nav .caret{display:inline-block;width:9px;height:9px;margin-left:5px;opacity:.7;vertical-align:0}
+  body>nav li.has-menu>a{padding-right:10px}
   body>nav ul.menu{display:none;position:absolute;top:100%;left:0;min-width:190px;flex-direction:column;align-items:stretch;gap:2px;margin-top:0;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -20px rgba(120,60,20,.4)}
   body>nav li.has-menu::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
   body>nav li.has-menu:hover>ul.menu,body>nav li.has-menu:focus-within>ul.menu{display:flex}
@@ -282,7 +283,7 @@
     <a class="brand" href="#top"><i aria-hidden="true"></i>Veronica Cheng</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li class="has-menu"><a href="#work" aria-haspopup="true">Work <span class="caret" aria-hidden="true">▾</span></a>
+      <li class="has-menu"><a href="#work" aria-haspopup="true">Work <svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <ul class="menu" aria-label="Work">
           <li><a href="#case-studies">Case studies</a></li>
           <li><a href="#events">Live events</a></li>
